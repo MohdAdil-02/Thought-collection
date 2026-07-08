@@ -1,16 +1,74 @@
-# React + Vite
+﻿# Notes App Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React frontend for the Notes App. It connects to the Express API at `http://localhost:5000/api/notes`.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Create new notes
+- Edit existing notes
+- Delete notes
+- Responsive card layout
+- Loading, success, empty, and error states
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- Oxlint
 
-## Expanding the Oxlint configuration
+## Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+cd "C:\Users\mohda\OneDrive\Desktop\notes app\notes-app"
+npm install
+```
+
+## Run
+
+Start the backend first:
+
+```bash
+cd "C:\Users\mohda\OneDrive\Desktop\notes app"
+npm run dev
+```
+
+Then start the frontend:
+
+```bash
+cd "C:\Users\mohda\OneDrive\Desktop\notes app\notes-app"
+npm run dev
+```
+
+Open the Vite URL shown in the terminal, usually:
+
+```txt
+http://localhost:5173
+```
+
+If port `5173` is busy, Vite may use another port such as `5174`.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
+
+## Backend Dependency
+
+The frontend expects these API routes:
+
+```http
+GET /api/notes
+POST /api/notes
+PATCH /api/notes/:id
+DELETE /api/notes/:id
+```
+
+If the UI shows a backend or database error, check:
+
+```txt
+http://localhost:5000/api/health
+```
