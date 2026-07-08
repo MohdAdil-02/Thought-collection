@@ -1,0 +1,274 @@
+.wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.eyebrow,
+.drawer-label,
+.section-heading span,
+.form-header span,
+.note-meta {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+}
+
+.lede {
+  max-width: 620px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.drawer-label {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.status.success {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status.error {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.new-card,
+.note-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.new-card {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 32px;
+  padding: 24px;
+}
+
+.form-header,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.field,
+.edit-fields,
+.edit-fields label {
+  display: grid;
+  gap: 8px;
+}
+
+label,
+.edit-fields span {
+  color: var(--text-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field-bg);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+input {
+  min-height: 46px;
+  padding: 0 14px;
+}
+
+textarea {
+  min-height: 120px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  background: var(--bg);
+}
+
+.form-actions,
+.note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--button-shadow);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+button.ghost {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--text-strong);
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+.notes-section {
+  display: grid;
+  gap: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+#notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  text-align: left;
+}
+
+.note-title {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.note-content {
+  flex: 1;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.note-meta {
+  letter-spacing: 0.04em;
+}
+
+.edit-fields {
+  height: 100%;
+}
+
+.editing textarea {
+  min-height: 140px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  padding: 36px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty strong {
+  color: var(--text-strong);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    width: min(100% - 24px, 1120px);
+    padding: 28px 0 40px;
+  }
+
+  header,
+  .form-header,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .drawer-label {
+    align-self: flex-start;
+  }
+
+  .new-card,
+  .note-card {
+    padding: 18px;
+  }
+
+  .form-actions,
+  .note-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
